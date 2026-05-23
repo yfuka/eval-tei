@@ -1,0 +1,52 @@
+services:
+  tei-30m:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    container_name: tei-ruri30
+    cpuset: "${CPU_SET}"
+    environment:
+      OMP_NUM_THREADS: "${THREADS}"
+      MKL_NUM_THREADS: "${THREADS}"
+      RAYON_NUM_THREADS: "${THREADS}"
+    ports:
+      - "${HTTP_PORT}:80"
+      - "${METRICS_PORT}:9000"
+    volumes:
+      - ./tei-data:/data
+    pull_policy: always
+    command: >
+      --model-id cl-nagoya/ruri-v3-30m
+      --served-model-name ruri-v3-30m
+      --pooling mean
+      --dtype float32
+      --default-prompt "${PROMPT}"
+      --max-concurrent-requests ${MAX_CONCURRENT_REQUESTS}
+      --max-client-batch-size ${MAX_CLIENT_BATCH_SIZE}
+      --max-batch-requests ${MAX_BATCH_REQUESTS}
+      --max-batch-tokens ${MAX_BATCH_TOKENS}
+      --payload-limit ${PAYLOAD_LIMIT}
+
+  tei-310m:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    container_name: tei-ruri310
+    cpuset: "${CPU_SET}"
+    environment:
+      OMP_NUM_THREADS: "${THREADS}"
+      MKL_NUM_THREADS: "${THREADS}"
+      RAYON_NUM_THREADS: "${THREADS}"
+    ports:
+      - "${HTTP_PORT}:80"
+      - "${METRICS_PORT}:9000"
+    volumes:
+      - ./tei-data:/data
+    pull_policy: always
+    command: >
+      --model-id cl-nagoya/ruri-v3-310m
+      --served-model-name ruri-v3-310m
+      --pooling mean
+      --dtype float32
+      --default-prompt "${PROMPT}"
+      --max-concurrent-requests ${MAX_CONCURRENT_REQUESTS}
+      --max-client-batch-size ${MAX_CLIENT_BATCH_SIZE}
+      --max-batch-requests ${MAX_BATCH_REQUESTS}
+      --max-batch-tokens ${MAX_BATCH_TOKENS}
+      --payload-limit ${PAYLOAD_LIMIT}

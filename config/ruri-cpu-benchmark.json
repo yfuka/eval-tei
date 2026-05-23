@@ -1,0 +1,75 @@
+{
+  "tei_image": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.9",
+  "data_dir": "./tei-data",
+  "artifact_dir": "./artifacts",
+  "result_dir": "./benchmark-results",
+  "test_input": "これは日本語RAG向けembedding APIの疎通確認です。",
+  "tei": {
+    "cpu_set": "0-15",
+    "threads": 16,
+    "max_concurrent_requests": 128,
+    "max_client_batch_size": 128,
+    "max_batch_requests": 128,
+    "payload_limit": 20000000,
+    "document_prompt": "検索文書: ",
+    "query_prompt": "検索クエリ: "
+  },
+  "models": [
+    {
+      "name": "30m",
+      "model_id": "cl-nagoya/ruri-v3-30m",
+      "served_name": "ruri-v3-30m",
+      "container_name": "tei-ruri30",
+      "http_port": 8081,
+      "metrics_port": 9001,
+      "max_batch_tokens": 32768
+    },
+    {
+      "name": "310m",
+      "model_id": "cl-nagoya/ruri-v3-310m",
+      "served_name": "ruri-v3-310m",
+      "container_name": "tei-ruri310",
+      "http_port": 8082,
+      "metrics_port": 9002,
+      "max_batch_tokens": 16384
+    }
+  ],
+  "aiperf": {
+    "endpoint_type": "embeddings",
+    "endpoint": "/v1/embeddings",
+    "random_seed": 42,
+    "export_level": "records",
+    "ui": "simple",
+    "scenarios": [
+      {
+        "name": "smoke",
+        "args": ["--isl", "256", "--isl-stddev", "0", "--prompt-batch-size", "1", "--concurrency", "4", "--request-count", "50", "--warmup-request-count", "10"]
+      },
+      {
+        "name": "ingest512",
+        "args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "16,32,64", "--concurrency", "1,2,4,8", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "16,32,64", "--concurrency", "1,2,4,8", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+      },
+      {
+        "name": "ingest1024",
+        "args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "8,16,32", "--concurrency", "1,2,4", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "8,16,32", "--concurrency", "1,2,4", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+      },
+      {
+        "name": "ingest2048",
+        "args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "4,8,16", "--concurrency", "1,2", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "4,8,16", "--concurrency", "1,2", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+      },
+      {
+        "name": "burst512",
+        "args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "8,16,32", "--request-rate", "1,5,10,20", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "180", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "8,16,32", "--request-rate", "1,5,10,20", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "45", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+      },
+      {
+        "name": "query",
+        "args": ["--isl", "16,32,64,128", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "1,5,10,20,50", "--arrival-pattern", "poisson", "--benchmark-duration", "180", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_args": ["--isl", "16,32,64,128", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "1,5,10,20,50", "--arrival-pattern", "poisson", "--benchmark-duration", "45", "--warmup-duration", "5", "--num-profile-runs", "1"]
+      }
+    ]
+  }
+}
