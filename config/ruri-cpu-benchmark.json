@@ -3,6 +3,7 @@
   "data_dir": "./tei-data",
   "artifact_dir": "./artifacts",
   "result_dir": "./benchmark-results",
+  "base_url": "http://127.0.0.1",
   "test_input": "これは日本語RAG向けembedding APIの疎通確認です。",
   "tei": {
     "cpu_set": "0-15",
@@ -37,6 +38,7 @@
   "aiperf": {
     "endpoint_type": "embeddings",
     "endpoint": "/v1/embeddings",
+    "server_metrics_path": "/metrics",
     "random_seed": 42,
     "export_level": "records",
     "ui": "simple",

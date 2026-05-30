@@ -8,8 +8,11 @@
 
 - Docker
 - Bash
-- Python / uv
+- Python 3 / uv
 - AIPerf
+
+`scripts/deploy.sh` は `python3` で `scripts/deploy.py` を呼び出します。
+疎通確認の `base_url`、embedding endpoint、metrics path、test input は `config/ruri-cpu-benchmark.json` から読み込みます。
 
 AIPerfはこのリポジトリでは固定インストールしません。必要になったら、ユーザー確認のうえで `uv add --dev aiperf` を実行してください。すでに別環境で `aiperf` コマンドが使える場合は、実行時に `--runner aiperf` を指定できます。
 
@@ -31,16 +34,16 @@ bash ./scripts/deploy.sh test 30m
 ### 2. 30mを測る
 
 ```bash
-python ./scripts/evaluate.py --model 30m --scenario ingest512
-python ./scripts/evaluate.py --model 30m --scenario ingest1024
-python ./scripts/evaluate.py --model 30m --scenario ingest2048
+python3 ./scripts/evaluate.py --model 30m --scenario ingest512
+python3 ./scripts/evaluate.py --model 30m --scenario ingest1024
+python3 ./scripts/evaluate.py --model 30m --scenario ingest2048
 ```
 
 短時間の動作確認だけなら:
 
 ```bash
-python ./scripts/evaluate.py --model 30m --scenario smoke
-python ./scripts/evaluate.py --model 30m --scenario ingest512 --quick
+python3 ./scripts/evaluate.py --model 30m --scenario smoke
+python3 ./scripts/evaluate.py --model 30m --scenario ingest512 --quick
 ```
 
 ### 3. 30mを止めて310mを起動
@@ -54,15 +57,15 @@ bash ./scripts/deploy.sh test 310m
 ### 4. 310mを測る
 
 ```bash
-python ./scripts/evaluate.py --model 310m --scenario ingest512
-python ./scripts/evaluate.py --model 310m --scenario ingest1024
-python ./scripts/evaluate.py --model 310m --scenario ingest2048
+python3 ./scripts/evaluate.py --model 310m --scenario ingest512
+python3 ./scripts/evaluate.py --model 310m --scenario ingest1024
+python3 ./scripts/evaluate.py --model 310m --scenario ingest2048
 ```
 
 ### 5. 集計
 
 ```bash
-python ./scripts/summarize-aiperf.py --artifacts ./artifacts --output ./benchmark-results/summary.csv
+python3 ./scripts/summarize-aiperf.py --artifacts ./artifacts --output ./benchmark-results/summary.csv
 ```
 
 `summary.csv` には可能な範囲で次を出します。
@@ -98,7 +101,7 @@ AIPerfの出力列名はバージョンで変わる可能性があるため、�
 ```bash
 bash ./scripts/deploy.sh stop 30m
 bash ./scripts/deploy.sh start 30m query
-python ./scripts/evaluate.py --model 30m --scenario query
+python3 ./scripts/evaluate.py --model 30m --scenario query
 ```
 
 ## max_batch_tokensを振る
@@ -108,7 +111,7 @@ python ./scripts/evaluate.py --model 30m --scenario query
 ```bash
 bash ./scripts/deploy.sh stop 30m
 bash ./scripts/deploy.sh start 30m
-python ./scripts/evaluate.py --model 30m --scenario ingest512 --prefix ruri30_ingest512_mbt65536
+python3 ./scripts/evaluate.py --model 30m --scenario ingest512 --prefix ruri30_ingest512_mbt65536
 ```
 
 目安:

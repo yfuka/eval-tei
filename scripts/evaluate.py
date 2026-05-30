@@ -35,6 +35,7 @@ def run_aiperf(args):
     model = find_model(config, args.model, args.config_path)
     scenario = find_scenario(config, args.scenario, args.config_path)
     aiperf = config["aiperf"]
+    base_url = config["base_url"]
 
     artifact_dir = (args.artifact_dir or config["artifact_dir"]).replace("\\", "/")
     prefix = args.prefix or f"ruri{args.model}_{args.scenario}"
@@ -50,13 +51,13 @@ def run_aiperf(args):
         "--endpoint",
         aiperf["endpoint"],
         "--url",
-        f"http://127.0.0.1:{model['http_port']}",
+        f"{base_url}:{model['http_port']}",
         "--random-seed",
         str(aiperf["random_seed"]),
         "--export-level",
         aiperf["export_level"],
         "--server-metrics",
-        f"http://127.0.0.1:{model['metrics_port']}/metrics",
+        f"{base_url}:{model['metrics_port']}{aiperf['server_metrics_path']}",
         "--server-metrics-formats",
         "json",
         "csv",
