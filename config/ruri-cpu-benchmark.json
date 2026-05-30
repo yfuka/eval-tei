@@ -45,32 +45,32 @@
     "scenarios": [
       {
         "name": "smoke",
-        "args": ["--isl", "256", "--isl-stddev", "0", "--prompt-batch-size", "1", "--concurrency", "4", "--request-count", "50", "--warmup-request-count", "10"]
+        "benchmark_args": ["--isl", "256", "--isl-stddev", "0", "--prompt-batch-size", "1", "--concurrency", "4", "--request-count", "50", "--warmup-request-count", "10"]
       },
       {
         "name": "ingest512",
-        "args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "16,32,64", "--concurrency", "1,2,4,8", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
-        "quick_args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "16,32,64", "--concurrency", "1,2,4,8", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+        "benchmark_args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "32", "--concurrency", "4", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_benchmark_args": ["--isl", "512", "--isl-stddev", "0", "--prompt-batch-size", "32", "--concurrency", "4", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
       },
       {
         "name": "ingest1024",
-        "args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "8,16,32", "--concurrency", "1,2,4", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
-        "quick_args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "8,16,32", "--concurrency", "1,2,4", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+        "benchmark_args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "16", "--concurrency", "2", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_benchmark_args": ["--isl", "1024", "--isl-stddev", "0", "--prompt-batch-size", "16", "--concurrency", "2", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
       },
       {
         "name": "ingest2048",
-        "args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "4,8,16", "--concurrency", "1,2", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
-        "quick_args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "4,8,16", "--concurrency", "1,2", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+        "benchmark_args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "8", "--concurrency", "1", "--benchmark-duration", "120", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_benchmark_args": ["--isl", "2048", "--isl-stddev", "0", "--prompt-batch-size", "8", "--concurrency", "1", "--benchmark-duration", "30", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
       },
       {
         "name": "burst512",
-        "args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "8,16,32", "--request-rate", "1,5,10,20", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "180", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
-        "quick_args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "8,16,32", "--request-rate", "1,5,10,20", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "45", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
+        "benchmark_args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "16", "--request-rate", "10", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "180", "--benchmark-grace-period", "120", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_benchmark_args": ["--isl", "512", "--isl-stddev", "128", "--prompt-batch-size", "16", "--request-rate", "10", "--arrival-pattern", "gamma", "--arrival-smoothness", "0.5", "--benchmark-duration", "45", "--benchmark-grace-period", "120", "--warmup-duration", "5", "--num-profile-runs", "1"]
       },
       {
         "name": "query",
-        "args": ["--isl", "16,32,64,128", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "1,5,10,20,50", "--arrival-pattern", "poisson", "--benchmark-duration", "180", "--warmup-duration", "30", "--num-profile-runs", "3"],
-        "quick_args": ["--isl", "16,32,64,128", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "1,5,10,20,50", "--arrival-pattern", "poisson", "--benchmark-duration", "45", "--warmup-duration", "5", "--num-profile-runs", "1"]
+        "benchmark_args": ["--isl", "64", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "10", "--arrival-pattern", "poisson", "--benchmark-duration", "180", "--warmup-duration", "30", "--num-profile-runs", "3"],
+        "quick_benchmark_args": ["--isl", "64", "--isl-stddev", "16", "--prompt-batch-size", "1", "--request-rate", "10", "--arrival-pattern", "poisson", "--benchmark-duration", "45", "--warmup-duration", "5", "--num-profile-runs", "1"]
       }
     ]
   }
