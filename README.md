@@ -11,10 +11,10 @@
 - Python 3 / uv
 - AIPerf
 
-`scripts/deploy.sh` は `python3` で `scripts/deploy.py` を呼び出します。
+`scripts/deploy.sh` は `uv run python` で `scripts/deploy.py` を呼び出します。
 疎通確認の `base_url`、embedding endpoint、metrics path、test input は `config/ruri-cpu-benchmark.json` から読み込みます。
 
-AIPerfはこのリポジトリでは固定インストールしません。必要になったら、ユーザー確認のうえで `uv add --dev aiperf` を実行してください。すでに別環境で `aiperf` コマンドが使える場合は、実行時に `--runner aiperf` を指定できます。
+AIPerfはこのリポジトリでは固定インストールしません。必要になったら、ユーザー確認のうえで `uv add --dev aiperf` を実行してください。実行時は `uv run` 経由で呼び出します。
 
 TEI公式ドキュメントでは、CPU x86_64向けDocker imageとして `ghcr.io/huggingface/text-embeddings-inference:cpu-1.9`、ARM64向けに `cpu-arm64-1.9` が示されています。TEIの `--max-batch-tokens` は総batch token数の上限で、CPUを使い切るための重要な調整値です。
 
@@ -34,16 +34,16 @@ bash ./scripts/deploy.sh test 30m
 ### 2. 30mを測る
 
 ```bash
-python3 ./scripts/evaluate.py --model 30m --scenario ingest512
-python3 ./scripts/evaluate.py --model 30m --scenario ingest1024
-python3 ./scripts/evaluate.py --model 30m --scenario ingest2048
+uv run python ./scripts/evaluate.py --model 30m --scenario ingest512
+uv run python ./scripts/evaluate.py --model 30m --scenario ingest1024
+uv run python ./scripts/evaluate.py --model 30m --scenario ingest2048
 ```
 
 短時間の動作確認だけなら:
 
 ```bash
-python3 ./scripts/evaluate.py --model 30m --scenario smoke
-python3 ./scripts/evaluate.py --model 30m --scenario ingest512 --quick
+uv run python ./scripts/evaluate.py --model 30m --scenario smoke
+uv run python ./scripts/evaluate.py --model 30m --scenario ingest512 --quick
 ```
 
 ### 3. 30mを止めて310mを起動
@@ -57,15 +57,15 @@ bash ./scripts/deploy.sh test 310m
 ### 4. 310mを測る
 
 ```bash
-python3 ./scripts/evaluate.py --model 310m --scenario ingest512
-python3 ./scripts/evaluate.py --model 310m --scenario ingest1024
-python3 ./scripts/evaluate.py --model 310m --scenario ingest2048
+uv run python ./scripts/evaluate.py --model 310m --scenario ingest512
+uv run python ./scripts/evaluate.py --model 310m --scenario ingest1024
+uv run python ./scripts/evaluate.py --model 310m --scenario ingest2048
 ```
 
 ### 5. 集計
 
 ```bash
-python3 ./scripts/summarize-aiperf.py --artifacts ./artifacts --output ./benchmark-results/summary.csv
+uv run python ./scripts/summarize-aiperf.py --artifacts ./artifacts --output ./benchmark-results/summary.csv
 ```
 
 `summary.csv` には可能な範囲で次を出します。
@@ -90,18 +90,18 @@ AIPerfの出力列名はバージョンで変わる可能性があるため、�
 | Scenario | 用途 | ISL | prompt batch | concurrency / rate |
 | --- | --- | ---: | --- | --- |
 | `smoke` | 疎通確認 | 256 | 1 | concurrency 4 |
-| `ingest512` | 標準chunk登録 | 512 | 16,32,64 | concurrency 1,2,4,8 |
-| `ingest1024` | 長めchunk登録 | 1024 | 8,16,32 | concurrency 1,2,4 |
-| `ingest2048` | 重めchunk登録 | 2048 | 4,8,16 | concurrency 1,2 |
-| `burst512` | PDFアップロード風バースト | 512±128 | 8,16,32 | request-rate 1,5,10,20 |
-| `query` | 検索時query embedding | 16,32,64,128 | 1 | request-rate 1,5,10,20,50 |
+| `ingest512` | 標準chunk登録 | 512 | 32 | concurrency 4 |
+| `ingest1024` | 長めchunk登録 | 1024 | 16 | concurrency 2 |
+| `ingest2048` | 重めchunk登録 | 2048 | 8 | concurrency 1 |
+| `burst512` | PDFアップロード風バースト | 512±128 | 16 | request-rate 10 |
+| `query` | 検索時query embedding | 64 | 1 | request-rate 10 |
 
 `query` を測る場合はTEIをquery prefixで起動します。第3引数に `query` を指定します。
 
 ```bash
 bash ./scripts/deploy.sh stop 30m
 bash ./scripts/deploy.sh start 30m query
-python3 ./scripts/evaluate.py --model 30m --scenario query
+uv run python ./scripts/evaluate.py --model 30m --scenario query
 ```
 
 ## max_batch_tokensを振る
@@ -111,7 +111,7 @@ python3 ./scripts/evaluate.py --model 30m --scenario query
 ```bash
 bash ./scripts/deploy.sh stop 30m
 bash ./scripts/deploy.sh start 30m
-python3 ./scripts/evaluate.py --model 30m --scenario ingest512 --prefix ruri30_ingest512_mbt65536
+uv run python ./scripts/evaluate.py --model 30m --scenario ingest512 --prefix ruri30_ingest512_mbt65536
 ```
 
 目安:

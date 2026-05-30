@@ -39,7 +39,11 @@ def run_aiperf(args):
 
     artifact_dir = (args.artifact_dir or config["artifact_dir"]).replace("\\", "/")
     prefix = args.prefix or f"ruri{args.model}_{args.scenario}"
-    scenario_args = scenario.get("quick_args") if args.quick and scenario.get("quick_args") else scenario["args"]
+    scenario_args = (
+        scenario.get("quick_benchmark_args")
+        if args.quick and scenario.get("quick_benchmark_args")
+        else scenario["benchmark_args"]
+    )
     aiperf_args = [
         "profile",
         "--model",
