@@ -90,11 +90,11 @@ AIPerfの出力列名はバージョンで変わる可能性があるため、�
 | Scenario | 用途 | ISL | prompt batch | concurrency / rate |
 | --- | --- | ---: | --- | --- |
 | `smoke` | 疎通確認 | 256 | 1 | concurrency 4 |
-| `ingest512` | 標準chunk登録 | 512 | 16,32,64 | concurrency 1,2,4,8 |
-| `ingest1024` | 長めchunk登録 | 1024 | 8,16,32 | concurrency 1,2,4 |
-| `ingest2048` | 重めchunk登録 | 2048 | 4,8,16 | concurrency 1,2 |
-| `burst512` | PDFアップロード風バースト | 512±128 | 8,16,32 | request-rate 1,5,10,20 |
-| `query` | 検索時query embedding | 16,32,64,128 | 1 | request-rate 1,5,10,20,50 |
+| `ingest512` | 標準chunk登録 | 512 | 32 | concurrency 4 |
+| `ingest1024` | 長めchunk登録 | 1024 | 16 | concurrency 2 |
+| `ingest2048` | 重めchunk登録 | 2048 | 8 | concurrency 1 |
+| `burst512` | PDFアップロード風バースト | 512±128 | 16 | request-rate 10 |
+| `query` | 検索時query embedding | 64 | 1 | request-rate 10 |
 
 `query` を測る場合はTEIをquery prefixで起動します。第3引数に `query` を指定します。
 
