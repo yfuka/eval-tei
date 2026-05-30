@@ -1,4 +1,4 @@
 #!/bin/bash
 set -e
 
-python3 ./scripts/deploy.py "$@"
+uv run python ./scripts/deploy.py "$@"
